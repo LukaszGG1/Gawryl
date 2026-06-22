@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Profil publikacji dla bazy baseFunds (lokalny sandbox).
+
+  ZASADA „zero sekretów”: w connection string NIE ma hasła. Hasło SA
+  podaj przy publikacji, np.:
+     sqlpackage /Action:Publish /SourceFile:bin\Debug\baseFunds.dacpac \
+                /Profile:baseFunds.publish.xml /TargetPassword:****
+  albo przez bezpieczny magazyn / zmienną środowiskową w narzędziu.
+
+  UWAGA dot. seed: ten projekt opisuje wyłącznie schemat i procedury
+  (obiekty jako kod). Dane (db/seed) ładuje skrypt kontenera lub Post-Deployment
+  Script — nie publikacja DACPAC.
+-->
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <TargetDatabaseName>baseFunds</TargetDatabaseName>
+    <DeployScriptFileName>baseFunds.sql</DeployScriptFileName>
+    <ProfileVersionNumber>1</ProfileVersionNumber>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <BlockOnPossibleDataLoss>True</BlockOnPossibleDataLoss>
+    <CreateNewDatabase>False</CreateNewDatabase>
+    <TargetConnectionString>Data Source=localhost,1433;Initial Catalog=baseFunds;User ID=sa;Persist Security Info=False;Encrypt=True;TrustServerCertificate=True;</TargetConnectionString>
+  </PropertyGroup>
+</Project>

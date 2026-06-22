@@ -1,0 +1,26 @@
+# --- Materiały prowadzącego: NIE commitować do toru uczestnika ---
+/facilitator/
+
+# --- Sekrety i środowisko ---
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# --- Artefakty budowania projektu bazy (.sqlproj) ---
+bin/
+obj/
+*.dacpac
+*.dbmdl
+
+# --- Logi i pliki tymczasowe ---
+*.log
+
+# --- System / edytory ---
+.DS_Store
+.idea/
+*.swp
+
+# UWAGA: .vscode/ celowo NIE jest ignorowane —
+# uczestnik może tu trzymać konfigurację warsztatu (np. połączenie MSSQL).

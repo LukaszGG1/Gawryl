@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  baseFunds — projekt bazy danych w formacie SDK-style (Microsoft.Build.Sql).
+  Obiekty bazy są przechowywane jako kod w ..\schema i ..\procs (po jednym
+  obiekcie na plik, czyste CREATE, bez USE/GO/DROP).
+
+  Otwieranie / praca:
+    - VS Code: rozszerzenie „SQL Database Projects” (część pakietu MSSQL).
+    - Visual Studio: SQL Server Data Tools (SSDT).
+
+  Build (DACPAC):
+    dotnet build
+  Publikacja do działającego sandboxa (z profilem, patrz baseFunds.publish.xml):
+    dotnet build /t:Publish /p:PublishProfile=baseFunds.publish.xml
+  lub przez SqlPackage:
+    sqlpackage /Action:Publish /SourceFile:bin\Debug\baseFunds.dacpac \
+               /Profile:baseFunds.publish.xml /TargetPassword:****
+-->
+<Project Sdk="Microsoft.Build.Sql/1.0.0">
+  <PropertyGroup>
+    <Name>baseFunds</Name>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql160DatabaseSchemaProvider</DSP>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultCollation>SQL_Latin1_General_CP1_CI_AS</DefaultCollation>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Build Include="..\schema\**\*.sql" />
+    <Build Include="..\procs\**\*.sql" />
+  </ItemGroup>
+</Project>
